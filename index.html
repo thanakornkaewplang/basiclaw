@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ความรู้เบื้องต้นเกี่ยวกับกฎหมายและความปลอดภัยบนท้องถนน">
+  <title>กฎหมายจราจรเบื้องต้น</title>
+
+  <style>
+    :root {
+      --navy: #17324d;
+      --blue: #1769aa;
+      --light-blue: #eaf4ff;
+      --yellow: #ffd45c;
+      --ink: #243447;
+      --muted: #5d6b78;
+      --white: #ffffff;
+      --background: #f5f8fc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--background);
+      line-height: 1.7;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 18px 24px;
+    }
+
+    .navigation {
+      max-width: 1080px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #17324d, #1769aa);
+      color: var(--white);
+      padding: 76px 24px;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0 auto 26px;
+      max-width: 650px;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background: var(--yellow);
+      color: #263238;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 42px 20px;
+    }
+
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 20px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(23, 50, 77, 0.08);
+      border-top: 4px solid var(--blue);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--navy);
+    }
+
+    .icon {
+      font-size: 1.8rem;
+    }
+
+    .notice {
+      background: var(--light-blue);
+      border-left: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+
+    .checklist {
+      padding-left: 22px;
+    }
+
+    .checklist li {
+      margin: 8px 0;
+    }
+
+    .sources a {
+      color: var(--blue);
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 56px 20px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="navigation">
+      <div class="brand">🚦 เรียนรู้จราจร</div>
+      <nav aria-label="เมนูหลัก">
+        <a href="#basics">ความรู้พื้นฐาน</a>
+        <a href="#safety">ความปลอดภัย</a>
+        <a href="#sources">แหล่งข้อมูล</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>กฎหมายจราจรเบื้องต้น</h1>
+      <p>
+        เรียนรู้สัญญาณจราจรและแนวทางความปลอดภัย
+        เพื่อช่วยให้ทุกคนใช้ถนนร่วมกันอย่างระมัดระวัง
+      </p>
+      <a class="button" href="#basics">เริ่มเรียนรู้</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="basics">
+      <h2>รู้จักสัญญาณไฟจราจร</h2>
+      <p class="intro">
+        สัญญาณไฟช่วยจัดระเบียบการใช้ถนน ผู้ใช้รถใช้ถนนควรสังเกตสัญญาณ
+        และปฏิบัติตามอย่างระมัดระวัง โดยเฉพาะบริเวณทางแยก
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🔴</div>
+          <h3>ไฟแดง</h3>
+          <p>หยุดรถก่อนเส้นหยุดหรือจุดที่กำหนด และรอจนกว่าจะได้รับสัญญาณให้ไป</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🟡</div>
+          <h3>ไฟเหลือง</h3>
+          <p>ชะลอและเตรียมหยุดเมื่อทำได้อย่างปลอดภัย ไม่เร่งผ่านทางแยก</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🟢</div>
+          <h3>ไฟเขียว</h3>
+          <p>ไปได้เมื่อทางข้างหน้าปลอดภัย และควรตรวจดูรถหรือคนที่ยังอยู่ในทางแยก</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="safety">
+      <h2>หลักความปลอดภัยบนท้องถนน</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">🪖</div>
+          <h3>สวมหมวกนิรภัย</h3>
+          <p>ผู้ขับขี่และผู้โดยสารรถจักรยานยนต์ควรสวมหมวกนิรภัยและรัดสายให้กระชับ</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🚗</div>
+          <h3>คาดเข็มขัดนิรภัย</h3>
+          <p>เมื่อโดยสารรถยนต์ ให้ใช้เข็มขัดนิรภัยตามตำแหน่งที่นั่งและคำแนะนำของรถ</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true">🚶</div>
+          <h3>ข้ามถนนอย่างระวัง</h3>
+          <p>เลือกจุดข้ามที่เหมาะสม มองให้รอบด้าน และตรวจดูรถก่อนก้าวลงจากทางเท้า</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>จำไว้ก่อนใช้ถนน</h2>
+      <div class="notice">
+        <ul class="checklist">
+          <li>ปฏิบัติตามป้าย สัญญาณ และเครื่องหมายจราจร</li>
+          <li>ไม่ประมาท และเว้นระยะห่างจากรถคันหน้าอย่างเหมาะสม</li>
+          <li>ไม่ใช้โทรศัพท์หรือทำกิจกรรมที่ทำให้เสียสมาธิขณะขับขี่</li>
+          <li>หากไม่แน่ใจเกี่ยวกับข้อกฎหมาย ให้ตรวจสอบข้อมูลจากหน่วยงานทางการ</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="sources" class="sources">
+      <h2>แหล่งข้อมูลเพิ่มเติม</h2>
+      <p>
+        เนื้อหานี้จัดทำเพื่อการเรียนรู้เบื้องต้น ไม่ใช่คำแนะนำทางกฎหมาย
+        กฎหมายและข้อกำหนดอาจมีการแก้ไข ควรตรวจสอบข้อมูลฉบับปัจจุบันจากหน่วยงานทางการ
+      </p>
+      <ul>
+        <li>
+          <a href="https://www.royalthaipolice.go.th/trafficlaws.php"
+             target="_blank" rel="noopener noreferrer">
+            ข้อมูลกฎหมายจราจร — สำนักงานตำรวจแห่งชาติ
+          </a>
+        </li>
+        <li>
+          <a href="https://www.royalthaipolice.go.th/downloads/laws/%E0%B8%84%E0%B8%B3%E0%B8%AD%E0%B8%98%E0%B8%B4%E0%B8%9A%E0%B8%B2%E0%B8%A2/pdf_laws_03.pdf"
+             target="_blank" rel="noopener noreferrer">
+            เอกสารความรู้กฎหมายจราจร — สำนักงานตำรวจแห่งชาติ
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>เว็บไซต์เพื่อการเรียนรู้เรื่องความปลอดภัยทางถนน</p>
+    <p>จัดทำโดย เด็กหญิงปาณชญา แก้วปลั่ง</p>
+  </footer>
+</body>
+</html>
