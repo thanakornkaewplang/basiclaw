@@ -1,1 +1,144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>กฎหมายจราจรเบื้องต้น</title>
+  <!-- นำเข้า Bootstrap 5 และ Google Fonts (Prompt) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #f4f6f9;
+    }
+    .hero-header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 40px 20px;
+      border-radius: 0 0 20px 20px;
+      margin-bottom: 30px;
+    }
+    .card {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .badge-fine {
+      background-color: #dc3545;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
 
+  <!-- ส่วนหัวเว็บไซต์ -->
+  <div class="hero-header text-center">
+    <h1 class="fw-bold">🚦 กฎหมายจราจรเบื้องต้น</h1>
+    <p class="mb-0">ขับขี่ปลอดภัย รู้ทันกฎจราจร ลดอุบัติเหตุบนท้องถนน</p>
+  </div>
+
+  <div class="container mb-5">
+    <!-- ช่องค้นหาและตัวกรอง -->
+    <div class="row mb-4 justify-content-center">
+      <div class="col-md-8">
+        <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="🔍 ค้นหากฎจราจร เช่น หมวกกันน็อค, เมาแล้วขับ, ความเร็ว...">
+      </div>
+    </div>
+
+    <!-- พื้นที่แสดงการ์ดข้อมูล -->
+    <div class="row g-4" id="lawContainer"></div>
+  </div>
+
+  <script>
+    // ฐานข้อมูลกฎหมายจราจรเบื้องต้น (สามารถเพิ่ม/แก้ไขรายการตรงนี้ได้)
+    const trafficLaws = [
+      {
+        title: "ไม่สวมหมวกนิรภัย (หมวกกันน็อค)",
+        category: "รถจักรยานยนต์",
+        detail: "ผู้ขับขี่และคนซ้อนท้ายรถจักรยานยนต์ต้องสวมหมวกนิรภัยทุกครั้งที่ขับขี่",
+        penalty: "ปรับไม่เกิน 2,000 บาท (คนซ้อนไม่สวม ผู้ขับขี่โดนปรับเพิ่มเป็น 2 เท่า)"
+      },
+      {
+        title: "ไม่คาดเข็มขัดนิรภัย",
+        category: "รถยนต์",
+        detail: "ผู้ขับขี่และผู้โดยสารรถยนต์ทุกที่นั่ง (ทั้งตอนหน้าและตอนหลัง) ต้องคาดเข็มขัดนิรภัยตลอดเวลา",
+        penalty: "ปรับไม่เกิน 2,000 บาท"
+      },
+      {
+        title: "เมาแล้วขับ (ปริมาณแอลกอฮอล์เกินกำหนด)",
+        category: "ทุกประเภทยานพาหนะ",
+        detail: "ห้ามขับขี่ขณะเมาสุรา (เกิน 50 มิลลิกรัมเปอร์เซ็นต์ หรือเกิน 20 มิลลิกรัมเปอร์เซ็นต์ สำหรับผู้มีอายุต่ำกว่า 20 ปี / ใบขับขี่ชั่วคราว)",
+        penalty: "จำคุกไม่เกิน 1 ปี หรือปรับ 5,000 - 20,000 บาท หรือทั้งจำทั้งปรับ และพักใช้ใบอนุญาตขับขี่"
+      },
+      {
+        title: "ใช้โทรศัพท์มือถือขณะขับรถ",
+        category: "ทุกประเภทยานพาหนะ",
+        detail: "ห้ามถือหรือจับโทรศัพท์มือถือขณะขับรถ เว้นแต่ใช้อุปกรณ์เสริมแบบแฮนด์ฟรีหรือวางบนแท่นยึด",
+        penalty: "ปรับตั้งแต่ 400 - 1,000 บาท"
+      },
+      {
+        title: "ขับรถเร็วเกินกฎหมายกำหนด",
+        category: "ความเร็ว",
+        detail: "ในเขตเทศบาล/ชุมชน รถยนต์และรถจักรยานยนต์ทั่วไปไม่เกิน 80 กม./ชม. (ยกเว้นถนนที่มีป้ายกำหนดเฉพาะ)",
+        penalty: "ปรับไม่เกิน 4,000 บาท"
+      },
+      {
+        title: "ไม่หยุดให้คนข้ามทางม้าลาย",
+        category: "ความปลอดภัยทางถนน",
+        detail: "ผู้ขับขี่ต้องชะลอความเร็วและหยุดรถให้คนเดินเท้าข้ามทางม้าลายก่อนเสมอ",
+        penalty: "ปรับไม่เกิน 4,000 บาท และตัดคะแนนความประพฤติ"
+      }
+    ];
+
+    const container = document.getElementById('lawContainer');
+    const searchInput = document.getElementById('searchInput');
+
+    // ฟังก์ชันแสดงผลการ์ด
+    function renderLaws(data) {
+      container.innerHTML = '';
+      if (data.length === 0) {
+        container.innerHTML = '<div class="col-12 text-center text-muted">ไม่พบข้อมูลที่ค้นหา</div>';
+        return;
+      }
+      data.forEach(item => {
+        const card = `
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 p-3">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge bg-primary">${item.category}</span>
+                </div>
+                <h5 class="card-title fw-bold text-dark">${item.title}</h5>
+                <p class="card-text text-secondary flex-grow-1">${item.detail}</p>
+                <div class="mt-3 pt-2 border-top">
+                  <small class="text-muted d-block">บทลงโทษ:</small>
+                  <span class="badge badge-fine text-wrap text-start">${item.penalty}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        container.innerHTML += card;
+      });
+    }
+
+    // ระบบค้นหาแบบ Real-time
+    searchInput.addEventListener('input', (e) => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = trafficLaws.filter(law => 
+        law.title.toLowerCase().includes(keyword) || 
+        law.detail.toLowerCase().includes(keyword) ||
+        law.category.toLowerCase().includes(keyword)
+      );
+      renderLaws(filtered);
+    });
+
+    // โหลดข้อมูลครั้งแรก
+    renderLaws(trafficLaws);
+  </script>
+</body>
+</html>
